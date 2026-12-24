@@ -69,7 +69,7 @@ Alpine.directive('sortable', Alpine.skipDuringClone((el, {}, { cleanup }) => {
 }))
 ```
 
-Column reordering in the column manager keeps working with this change, because the real (non-clone) element still gets its Sortable instance.
+The real (non-clone) element still gets its Sortable instance, so dragging should be unaffected. Dragging was not exercised in this repository; in a larger application, an equivalent guard (refusing `Sortable.create()` on detached clones) kept column reordering working.
 
 ## Files
 
