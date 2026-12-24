@@ -69,7 +69,7 @@ Alpine.directive('sortable', Alpine.skipDuringClone((el, {}, { cleanup }) => {
 }))
 ```
 
-The real (non-clone) element still gets its Sortable instance, so dragging should be unaffected. Dragging was not exercised in this repository; in a larger application, an equivalent guard (refusing `Sortable.create()` on detached clones) kept column reordering working.
+The real (non-clone) element still gets its Sortable instance. Checked in this app with the same change applied to the built `public/js/filament/support/support.js`: after 10 sorts the instance count stays at 1 (+8 DOM nodes), and dragging a column in the column manager still reorders the table (Name, Code, Status became Code, Name, Status).
 
 ## Files
 
